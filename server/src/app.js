@@ -61,9 +61,11 @@ app.use((req, res, next) => {
 // Error handling middleware
 app.use(errorHandler);
 
-// Listen to port
-app.listen(PORT, () => {
-  console.log(`[AgriWise AI Backend] Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode.`);
-});
+// Listen to port (when running standalone)
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`[AgriWise AI Backend] Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode.`);
+  });
+}
 
 export default app;
